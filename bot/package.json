@@ -16,11 +16,11 @@
     "uuid": "^8.3.2"
   },
   "overrides": {
-    "tar": "^7.5.22",
+    "tar": "^7.5.24",
     "undici": "^6.29.1",
     "braces": "^3.0.3",
     "decode-uri-component": "^0.5.1",
-    "cross-spawn@6": "^6.0.8",
+    "cross-spawn@6": "^6.0.10",
     "cross-spawn@7": "^7.1.2",
     "ws@7": "^7.5.14",
     "ws@8": "^8.23.2"
