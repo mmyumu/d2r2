@@ -6,7 +6,8 @@ COPY package*.json ./
 
 RUN apt update
 RUN apt install fonts-freefont-ttf
-RUN npm install
+# Exactly the lockfile, without the test tooling (jest, eslint): it has no place in the running bot.
+RUN npm ci --omit=dev
 
 ADD src .
 
