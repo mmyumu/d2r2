@@ -1,4 +1,5 @@
-FROM node:20.17.0-bullseye
+# Node >= 20.19 loads ES-module-only dependencies (parse5 8, under cheerio) through require().
+FROM node:20.20.2-bullseye
 
 WORKDIR /root
 

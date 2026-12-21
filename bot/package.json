@@ -23,7 +23,12 @@
     "cross-spawn@6": "^6.0.10",
     "cross-spawn@7": "^7.1.2",
     "ws@7": "^7.5.14",
-    "ws@8": "^8.23.2"
+    "ws@8": "^8.23.2",
+    "cheerio": {
+      "parse5": "^8.1.1",
+      "parse5-htmlparser2-tree-adapter": "8.0.0",
+      "parse5-parser-stream": "^8.1.1"
+    }
   },
   "devDependencies": {
     "@babel/preset-env": "^7.25.4",
