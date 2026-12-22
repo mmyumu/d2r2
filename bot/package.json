@@ -3,7 +3,7 @@
     "@discordjs/builders": "^0.7.0",
     "@discordjs/rest": "^0.1.0-canary.0",
     "@discordjs/voice": "^0.15.0",
-    "canvas": "^2.11.2",
+    "canvas": "^3.2.5",
     "cheerio": "^1.0.0",
     "console-stamp": "^3.1.2",
     "discord-api-types": "^0.24.0",
@@ -16,7 +16,6 @@
     "uuid": "^8.3.2"
   },
   "overrides": {
-    "tar": "^7.5.24",
     "undici": "^6.29.1",
     "braces": "^3.0.3",
     "decode-uri-component": "^0.5.1",
@@ -28,7 +27,8 @@
       "parse5": "^8.1.1",
       "parse5-htmlparser2-tree-adapter": "8.0.0",
       "parse5-parser-stream": "^8.1.1"
-    }
+    },
+    "canvas": "$canvas"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.25.4",
