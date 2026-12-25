@@ -1,3 +1,5 @@
+const { selectAll } = require('css-select');
+const { textContent } = require('domutils');
 const http = require('../utils/http.js');
 const { SlashCommandBuilder } = require('@discordjs/builders');
 
@@ -16,6 +18,6 @@ module.exports = {
 };
 
 async function getSynopsis() {
-    const $ = await http.getPage('depression.cool', '/clavier/', 443);
-    return $('p').text();
+    const page = await http.getPage('depression.cool', '/clavier/', 443);
+    return textContent(selectAll('p', page));
 }

@@ -1,10 +1,12 @@
 const fs = require('fs');
+const { selectAll } = require('css-select');
+const { getAttributeValue } = require('domutils');
 const http = require('../utils/http.js');
 const ouicheJSON = require('./ouiche.json');
 
-function downloadQuotesFromPage($) {
-    const results = $('a.tag').map((i, a) => {
-        const href = $(a).attr('href');
+function downloadQuotesFromPage(page) {
+    const results = selectAll('a.tag', page).map(a => {
+        const href = getAttributeValue(a, 'href');
         const tokens = href.split('/');
         const name = tokens [tokens.length - 1];
         const path = `/mp3/${name}.mp3`;
@@ -15,7 +17,7 @@ function downloadQuotesFromPage($) {
             'title': name,
             'file':  `${name}.mp3`,
         };
-    }).toArray();
+    });
 
     return results;
 }
@@ -27,8 +29,8 @@ async function parse() {
         fs.mkdirSync(dir);
     }
 
-    const $ = await http.getPage(ouicheJSON.host, '', 443);
-    const quotes = await downloadQuotesFromPage($);
+    const page = await http.getPage(ouicheJSON.host, '', 443);
+    const quotes = await downloadQuotesFromPage(page);
     ouicheJSON.sounds = quotes;
 
     return ouicheJSON;
