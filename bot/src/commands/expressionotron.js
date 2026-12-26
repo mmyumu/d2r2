@@ -1,4 +1,6 @@
-const cheerio = require('cheerio');
+const { parseDocument } = require('htmlparser2');
+const { selectAll } = require('css-select');
+const { textContent } = require('domutils');
 const http = require('follow-redirects').http;
 const { SlashCommandBuilder } = require('@discordjs/builders');
 
@@ -37,8 +39,7 @@ function getExpression(callback) {
         });
 
         res.on('end', () => {
-            const $ = cheerio.load(str);
-            callback($('strong', 'font').text());
+            callback(textContent(selectAll('font strong', parseDocument(str))));
         });
 
     });

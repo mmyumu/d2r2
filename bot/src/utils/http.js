@@ -1,4 +1,4 @@
-const cheerio = require('cheerio');
+const { parseDocument } = require('htmlparser2');
 const fr = require('follow-redirects');
 const fs = require('fs');
 
@@ -50,9 +50,10 @@ async function getJSON(hostname, path, port, https) {
     return JSON.parse(result);
 }
 
+// The page as an htmlparser2 document: query it with css-select and read it with domutils.
 async function getPage(hostname, path, port, https) {
     const result = await get(hostname, path, port, https);
-    return cheerio.load(result);
+    return parseDocument(result);
 }
 
 function get(hostname, path, port, https) {
